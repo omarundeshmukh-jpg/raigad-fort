@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raigad Fort — Crown of the Deccan</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #E8651A;
+    --deep-saffron: #C4521A;
+    --gold: #C9A84C;
+    --parchment: #F5ECD7;
+    --dark-stone: #1A1410;
+    --warm-brown: #3D2B1F;
+    --mid-brown: #6B4226;
+    --light-stone: #D4C5A9;
+    --moss: #4A5E3A;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark-stone);
+    color: var(--parchment);
+    font-family: 'EB Garamond', serif;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(to bottom, rgba(26,20,16,0.3) 0%, rgba(26,20,16,0.6) 60%, var(--dark-stone) 100%),
+      url('https://th.bing.com/th/id/OIP._nXY6KfYjqrg8M_ZtINdwQHaE8?w=230&h=180&c=7&r=0&o=7&pid=1.7&rm=3') center/cover no-repeat;
+    transform: scale(1.05);
+    animation: subtle-zoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes subtle-zoom {
+    from { transform: scale(1.05); }
+    to { transform: scale(1.12); }
+  }
+
+  .hero-ornament {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+    animation: fade-up 1s ease both;
+  }
+
+  .hero-ornament span {
+    display: block;
+    height: 1px;
+    width: 80px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-ornament span:last-child {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .hero-ornament svg { fill: var(--gold); width: 22px; }
+
+  .hero-label {
+    position: relative;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    animation: fade-up 1s 0.1s ease both;
+  }
+
+  .hero-title {
+    position: relative;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 9vw, 8rem);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    color: var(--parchment);
+    animation: fade-up 1s 0.2s ease both;
+  }
+
+  .hero-title em {
+    display: block;
+    font-style: italic;
+    color: var(--saffron);
+  }
+
+  .hero-sub {
+    position: relative;
+    font-family: 'EB Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--light-stone);
+    max-width: 540px;
+    margin: 24px auto 0;
+    line-height: 1.7;
+    animation: fade-up 1s 0.35s ease both;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 36px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    opacity: 0.6;
+    animation: fade-up 1s 0.8s ease both;
+  }
+
+  .scroll-cue span {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+  }
+
+  .scroll-cue .arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: drip 1.8s ease-in-out infinite;
+  }
+
+  @keyframes drip {
+    0%, 100% { transform: scaleY(1); opacity: 0.6; }
+    50% { transform: scaleY(1.3); opacity: 1; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── INTRO STATS ── */
+  .stats-bar {
+    background: var(--warm-brown);
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+    padding: 32px 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 24px;
+    text-align: center;
+  }
+
+  .stat {
+    padding: 12px;
+  }
+
+  .stat-num {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--saffron);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--light-stone);
+    letter-spacing: 0.05em;
+    margin-top: 4px;
+    display: block;
+  }
+
+  /* ── SECTIONS ── */
+  .section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 24px;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .section-tag {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 300;
+    color: var(--parchment);
+    line-height: 1.1;
+  }
+
+  .section-title em { font-style: italic; color: var(--saffron); }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px auto 0;
+    width: fit-content;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    display: block;
+    height: 1px;
+    width: 60px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+
+  .divider::after {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+
+  /* ── HISTORY SECTION ── */
+  .history-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  @media (max-width: 700px) {
+    .history-grid { grid-template-columns: 1fr; }
+  }
+
+  .history-text p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--light-stone);
+    margin-bottom: 20px;
+  }
+
+  .history-text p:first-child::first-letter {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--saffron);
+    float: left;
+    line-height: 0.75;
+    margin-right: 8px;
+    margin-top: 8px;
+  }
+
+  .history-img {
+    position: relative;
+  }
+
+  .history-img img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(20%) contrast(1.05);
+  }
+
+  .history-img::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border: 1px solid var(--gold);
+    opacity: 0.4;
+    z-index: 0;
+  }
+
+  .history-img img { position: relative; z-index: 1; }
+
+  .history-img .img-caption {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.9), transparent);
+    padding: 20px 16px 12px;
+    font-size: 0.8rem;
+    color: var(--light-stone);
+    letter-spacing: 0.05em;
+    z-index: 2;
+  }
+
+  /* ── GALLERY ── */
+  .gallery-bg {
+    background: var(--warm-brown);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 80px 24px;
+  }
+
+  .gallery-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item:first-child {
+    grid-column: 1 / 3;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(15%) contrast(1.05);
+    transition: transform 0.6s ease, filter 0.4s ease;
+  }
+
+  .gallery-item:first-child img { height: 380px; }
+
+  .gallery-item:hover img {
+    transform: scale(1.06);
+    filter: sepia(0%) contrast(1.1);
+  }
+
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,20,16,0.85) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+  }
+
+  .gallery-item:hover .overlay { opacity: 1; }
+
+  .overlay-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--parchment);
+  }
+
+  .overlay-text small {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ── FEATURES SECTION ── */
+  .features-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+
+  .feature-card {
+    background: rgba(61, 43, 31, 0.5);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 32px;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 20px;
+    width: 40px; height: 3px;
+    background: var(--saffron);
+  }
+
+  .feature-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+
+  .feature-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .feature-desc {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--light-stone);
+  }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: linear-gradient(135deg, var(--warm-brown) 0%, var(--dark-stone) 100%);
+    border-top: 1px solid rgba(201,168,76,0.25);
+    border-bottom: 1px solid rgba(201,168,76,0.25);
+    padding: 80px 24px;
+    text-align: center;
+  }
+
+  .quote-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    line-height: 0.5;
+    color: var(--saffron);
+    opacity: 0.5;
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-style: italic;
+    font-weight: 300;
+    line-height: 1.75;
+    color: var(--parchment);
+  }
+
+  .quote-attr {
+    display: block;
+    margin-top: 28px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  /* ── VISIT INFO ── */
+  .visit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .visit-grid { grid-template-columns: 1fr; }
+  }
+
+  .visit-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .visit-table tr {
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+
+  .visit-table td {
+    padding: 14px 0;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .visit-table td:first-child {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    width: 40%;
+  }
+
+  .visit-table td:last-child {
+    color: var(--light-stone);
+  }
+
+  .visit-note {
+    background: rgba(232,101,26,0.1);
+    border-left: 3px solid var(--saffron);
+    padding: 20px 20px 20px 24px;
+    margin-top: 28px;
+    font-size: 0.95rem;
+    color: var(--light-stone);
+    line-height: 1.7;
+  }
+
+  /* ── LEGEND ── */
+  .legend-box {
+    background: rgba(61,43,31,0.4);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 36px;
+    position: relative;
+  }
+
+  .legend-box::after {
+    content: '✦';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark-stone);
+    padding: 0 12px;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .legend-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .legend-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.85;
+    color: var(--light-stone);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #100D0A;
+    border-top: 1px solid rgba(201,168,76,0.2);
+    padding: 40px 24px;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  footer p {
+    font-size: 0.85rem;
+    color: rgba(213,197,169,0.5);
+    line-height: 1.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.4s, padding 0.4s;
+  }
+
+  nav.scrolled {
+    background: rgba(26,20,16,0.96);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 12px 40px;
+  }
+
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--light-stone);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    nav { padding: 14px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">RAIGAD</div>
+  <ul class="nav-links">
+    <li><a href="#history">History</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#features">Features</a></li>
+    <li><a href="#visit">Plan Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-label">Sahyadri Mountain Range · Maharashtra, India</div>
+  <div class="hero-ornament">
+    <span></span>
+    <svg viewBox="0 0 24 24"><path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5Z"/></svg>
+    <span></span>
+  </div>
+  <h1 class="hero-title">Raigad<em>Fort</em></h1>
+  <p class="hero-sub">The impregnable capital of Chhatrapati Shivaji Maharaj's Hindavi Swaraj, rising 1,356 metres above the sea.</p>
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat">
+    <span class="stat-num">1,356 m</span>
+    <span class="stat-label">Above Sea Level</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1,737</span>
+    <span class="stat-label">Steps to Summit</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">1674</span>
+    <span class="stat-label">Year of Coronation</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">750 m</span>
+    <span class="stat-label">Ropeway Length</span>
+  </div>
+  <div class="stat">
+    <span class="stat-num">820 m</span>
+    <span class="stat-label">Above its Base</span>
+  </div>
+</div>
+
+<!-- HISTORY -->
+<section class="section" id="history">
+  <div class="section-header">
+    <span class="section-tag">Founding & Legacy</span>
+    <h2 class="section-title">Crown of <em>Deccan Plateau</em></h2>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </div>
+  <div class="history-grid">
+    <div class="history-text">
+      <p>Raigad Fort, historically known as Rairee or Rairy, stands as one of the strongest fortresses on the Deccan Plateau. Located in Mahad, Raigad district of Maharashtra, it was constructed and developed by Chhatrapati Shivaji Maharaj alongside his brilliant chief engineer, Hiroji Indulkar.</p>
+      <p>In 1674, following his coronation as king of the Maratha Kingdom of the Konkan, Shivaji Maharaj chose Raigad as the capital of his Hindavi Swaraj — the sovereign Hindu kingdom. The English envoy Henry Oxienden, who visited in May 1674, described it as "fortified by nature more than art, being of very difficult access."</p>
+    </div>
+    <div class="history-img">
+      <img src="https://th.bing.com/th/id/OIP.JPEhsADrHiekw3z8S3mBKgHaEK?w=251&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+           alt="Raigad Fort historical view">
+      <div class="img-caption">Raigad Fort — capital of Maratha Empire, est. 1674</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<div class="gallery-bg" id="gallery">
+  <div class="section-header">
+    <span class="section-tag">Visual Journey</span>
+    <h2 class="section-title">Through the <em>Stone Gates</em></h2>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </div>
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <img src="https://th.bing.com/th/id/OIP.AiyBdfsx3hkTtqPg5oty2AHaFj?w=268&h=201&c=7&r=0&o=7&pid=1.7&rm=3"
+           alt="Aerial view of Raigad Fort">
+      <div class="overlay">
+        <div class="overlay-text">Aerial Panorama<small>820 m above the base village</small></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://th.bing.com/th/id/OIP.7FevOeWZkFI10gew37k_qwHaF-?w=214&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+           alt="Maha Darwaja entrance">
+      <div class="overlay">
+        <div class="overlay-text">Maha Darwaja<small>The Great Door — gateway to the fort</small></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://th.bing.com/th/id/OIP.TB5WGdCySVL46aD8xVsNggHaE8?w=297&h=199&c=7&r=0&o=7&pid=1.7&rm=3"
+           alt="Palace ruins at Raigad">
+      <div class="overlay">
+        <div class="overlay-text">Palace Ruins<small>The royal chambers of Hindavi Swaraj</small></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://th.bing.com/th/id/OIP._nXY6KfYjqrg8M_ZtINdwQHaE8?w=230&h=180&c=7&r=0&o=7&pid=1.7&rm=3"
+           alt="Raigad Ropeway">
+      <div class="overlay">
+        <div class="overlay-text">The Ropeway<small>750 m aerial tramway, built 1996</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="section" id="features">
+  <div class="section-header">
+    <span class="section-tag">Monuments & Landmarks</span>
+    <h2 class="section-title">The <em>Treasures</em> Within</h2>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </div>
+  <div class="features-list">
+    <div class="feature-card">
+      <div class="feature-icon">⚔️</div>
+      <div class="feature-name">Maha Darwaja</div>
+      <p class="feature-desc">The Great Door — the sole main pathway to the fort, flanked by two massive bastions standing 20–21 m tall. Previously closed at sunset each day.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👑</div>
+      <div class="feature-name">King's Court</div>
+      <p class="feature-desc">Houses a replica of the original Maratha throne facing the Nagarkhana Darwaja. The enclosure was acoustically engineered so that voices carried from the doorway to the throne.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🏯</div>
+      <div class="feature-name">Hirakani Buruj</div>
+      <p class="feature-desc">A bastion named after a brave milkmaid who scaled the sheer cliff in pitch darkness to reach her infant. Shivaji honoured her courage by naming this tower after her.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💧</div>
+      <div class="feature-name">Ganga Sagar Lake</div>
+      <p class="feature-desc">An artificial lake overlooked by the fort walls, serving as a crucial water reservoir for the thousands who once called this mountain citadel their home.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🗿</div>
+      <div class="feature-name">Takmak Tok</div>
+      <p class="feature-desc">The cliff-edge execution point, visible from the fort. Sentenced prisoners were thrown from this precipice. Now fenced off for visitor safety.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🛕</div>
+      <div class="feature-name">Jagdishwar Mandir</div>
+      <p class="feature-desc">A temple whose first step bears the engraved name of Chief Architect Hiroji Indulkar — a tribute to the master builder of Raigad. Nearby lies his samadhi and that of Shivaji's dog, Waghya.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="quote-inner">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">It is fortified by nature more than art, being of very difficult access, and but one advance to it, which is guarded by two narrow gates. All the other parte of the mountaine is a direct precipice, so that it is impregnable.</p>
+    <span class="quote-attr">— Henry Oxienden, English Envoy · May 1674</span>
+  </div>
+</div>
+
+<!-- VISIT -->
+<section class="section" id="visit">
+  <div class="section-header">
+    <span class="section-tag">Practical Information</span>
+    <h2 class="section-title">Plan Your <em>Pilgrimage</em></h2>
+    <div class="divider"><div class="divider-diamond"></div></div>
+  </div>
+  <div class="visit-grid">
+    <div>
+      <table class="visit-table">
+        <tr>
+          <td>Location</td>
+          <td>Mahad, Raigad District, Maharashtra</td>
+        </tr>
+        <tr>
+          <td>Elevation</td>
+          <td>1,356 m (4,449 ft) above sea level</td>
+        </tr>
+        <tr>
+          <td>Trek</td>
+          <td>~1,737 steps · approx. 1 hour ascent</td>
+        </tr>
+        <tr>
+          <td>Ropeway</td>
+          <td>750 m long · 400 m height · 4 minutes</td>
+        </tr>
+        <tr>
+          <td>Museum</td>
+          <td>Ropeway Museum by Babasaheb Purandare</td>
+        </tr>
+        <tr>
+          <td>Nearest City</td>
+          <td>Mahad · ~25 km from fort base</td>
+        </tr>
+        <tr>
+          <td>Best Season</td>
+          <td>October – March (post-monsoon)</td>
+        </tr>
+      </table>
+      <div class="visit-note">
+        💡 The Raigad Ropeway is India's only non-profit ropeway, owned by Shri Shivaji Raigad Smarak Mandal (SSRSM), an organisation founded by Bal Gangadhar Tilak in 1886.
+      </div>
+    </div>
+    <div class="legend-box">
+      <div class="legend-title">✦ The Legend of Hirakani</div>
+      <p class="legend-text">A milkmaid from a nearby village came to Raigad to sell milk. When the fort gates closed at sunset, she found herself trapped inside — far from her crying infant. With no other choice, she descended the sheer cliff face in total darkness, guided only by a mother's love. Learning of this feat, Shivaji summoned her to repeat it before him. She did. In her honour, he built the Hirakani Buruj over that very cliff — a bastion standing not just as a defence, but as a monument to courage.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ RAIGAD FORT ✦</div>
+  <p>Crown of the Deccan Plateau · Capital of Hindavi Swaraj · Est. 1674<br>
+  Mahad, Raigad District, Maharashtra, India<br><br>
+  <small>Information sourced from historical records and the Archaeological Survey of India.</small></p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+</script>
+</body>
+</html>
